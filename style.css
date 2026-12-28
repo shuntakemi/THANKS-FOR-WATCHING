@@ -90,7 +90,7 @@ a {
 /* 右下：漢字名（縦書き・スマホ版） */
 .card-name-jp {
   position: absolute;
-  right: 100px; /* 28px → 48px にして少し左へ寄せる */
+  right: 200px; /* 28px → 48px にして少し左へ寄せる */
   bottom: 36px;
 }
 
