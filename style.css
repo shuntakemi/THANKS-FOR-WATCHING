@@ -8,7 +8,7 @@
 }
 
 body {
-  background-color: #ffffff;
+  background-color: #e7e1e1;
   color: #1f1f1f;
   font-family: "EB Garamond", "Shippori Mincho", serif;
   min-height: 100svh;
@@ -34,6 +34,15 @@ a {
   align-items: center;
 }
 
+.business-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 55 / 91;
+  background-color: #ffffff;
+  padding: 36px 28px;
+}
+
 .business-card::before {
   content: "";
   position: absolute;
@@ -44,7 +53,6 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* 活版印刷風（強め）：凹み影＋ハイライト＋インクのにじみ・ムラ */
 /* 活版印刷風（太さそのまま・凹み深め） */
 .letterpress {
   position: relative;
@@ -114,91 +122,102 @@ a {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
 .card-nav a {
   position: relative;
-  transition: opacity 0.3s ease;
+  display: inline-block;
+  padding-bottom: 4px;
+  color: rgba(20, 20, 20, 0.88);
+  transition: opacity 0.25s ease;
 }
 
-.card-nav a:hover {
-  opacity: 0.45;
+@keyframes ink-stroke-draw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    transform: scaleX(0.06);
+    opacity: 1;
+  }
+  55% {
+    /* ここでしっかり溜める（ペン先を置いて少し粘る） */
+    transform: scaleX(0.18);
+    opacity: 1;
+  }
+  100% {
+    /* 残りの約8割を一気にスッと引く */
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.card-nav a::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: 0;
+  height: 2.2px;
+  border-radius: 999px;
+  background-color: rgba(20, 20, 20, 0.86);
+  box-shadow:
+    0px -0.6px 0.2px rgba(0, 0, 0, 0.55),
+    0px 0.9px 0.6px rgba(255, 255, 255, 0.92);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  will-change: transform, opacity;
+  /* カーソルが離れたときはサッと抜く */
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.18s ease-out;
+}
+
+.card-nav a:hover::after,
+.card-nav a:focus-visible::after {
+  opacity: 1;
+  animation: ink-stroke-draw 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .card-nav .slash {
   opacity: 0.4;
 }
 
-/* --------------------------------------------------
-   PC版（768px以上）：ほぼ画面いっぱいに近い大きめ横型名刺
--------------------------------------------------- */
+/* 現在地：常に同じ太さ・丸みを維持 */
+.card-nav a.is-current {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.card-nav a.is-current::after {
+  height: 2px;
+  border-radius: 999px;
+  transform: scaleX(1);
+  opacity: 0.45;
+}
+
 @media (min-width: 768px) {
-  .card-wrapper {
-    /* 画面の上下左右に最低限の余白を確保 */
-    padding: clamp(24px, 3.5vh, 48px) clamp(24px, 3.5vw, 56px);
+  .card-nav a {
+    padding-bottom: 5px;
   }
 
-  .business-card {
-    /* 最大幅を1440px、高さ上限を92svhまで拡大 */
-    width: min(93vw, 1440px);
-    max-width: none;
-    max-height: 92svh;
-    aspect-ratio: 91 / 55; /* 日本の標準的な名刺の横比率 */
-    padding: clamp(60px, 7vw, 116px) clamp(72px, 8vw, 140px);
+  .card-nav a::after {
+    height: 2.6px;
   }
 
-  .card-header {
-    top: clamp(60px, 7vw, 116px);
-    left: clamp(72px, 8vw, 140px);
-  }
-
-  .role {
-    font-size: clamp(1rem, 1.35vw, 1.35rem);
-    letter-spacing: 0.14em;
-    margin-bottom: 10px;
-  }
-
-  .name-en {
-    font-size: clamp(2.1rem, 3.1vw, 3.2rem);
-    letter-spacing: 0.25em;
-  }
-
-  /* 右下：漢字名 */
-.card-name-jp {
-    right: clamp(72px, 8vw, 140px);
-    bottom: clamp(60px, 7vw, 116px);
-  }
-
-.name-jp {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    font-size: clamp(1.7rem, 2.3vw, 2.45rem);
-    letter-spacing: 0.36em;
-  }
-
-  /* 左下：連絡先・ナビ */
-  .card-footer {
-    left: clamp(72px, 8vw, 140px);
-    bottom: clamp(60px, 7vw, 116px);
-  }
-
-  .contact {
-    font-size: clamp(0.95rem, 1.25vw, 1.25rem);
-    line-height: 1.9;
-    letter-spacing: 0.08em;
-    margin-bottom: 26px;
-  }
-
-  .card-nav {
-    font-size: clamp(0.92rem, 1.15vw, 1.2rem);
-    letter-spacing: 0.18em;
-    gap: 16px;
+  .card-nav a.is-current::after {
+    height: 2.4px;
   }
 }
 
-/* 本文用の控えめな活版印刷加工（可読性を落とさず紙に馴染ませる） */
+/* --------------------------------------------------
+   About：スマホ版
+-------------------------------------------------- */
 .letterpress-soft {
   color: rgba(25, 25, 25, 0.86);
   text-shadow:
@@ -206,13 +225,6 @@ a {
     0px 0.9px 0.6px rgba(255, 255, 255, 0.95);
 }
 
-/* 現在地のナビゲーションをさりげなく示す */
-.card-nav a.is-current {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* スマホ版：縦型名刺の中に自然に収める */
 .about-content {
   position: absolute;
   top: 132px;
@@ -249,12 +261,75 @@ a {
   font-family: "Shippori Mincho", serif;
 }
 
-/* PC版（768px以上）：余白を生かした横長レイアウト */
+/* --------------------------------------------------
+   PC版（768px以上）：ほぼ画面いっぱいに近い大きめ横型名刺
+-------------------------------------------------- */
 @media (min-width: 768px) {
+  .card-wrapper {
+    padding: clamp(24px, 3.5vh, 48px) clamp(24px, 3.5vw, 56px);
+  }
+
+  .business-card {
+    width: min(93vw, 1440px);
+    max-width: none;
+    max-height: 92svh;
+    aspect-ratio: 91 / 55;
+    padding: clamp(60px, 7vw, 116px) clamp(72px, 8vw, 140px);
+  }
+
+  .card-header {
+    top: clamp(60px, 7vw, 116px);
+    left: clamp(72px, 8vw, 140px);
+  }
+
+  .role {
+    font-size: clamp(1rem, 1.35vw, 1.35rem);
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+
+  .name-en {
+    font-size: clamp(2.1rem, 3.1vw, 3.2rem);
+    letter-spacing: 0.25em;
+  }
+
+  /* 右下：漢字名（縦書き） */
+  .card-name-jp {
+    right: clamp(72px, 8vw, 140px);
+    bottom: clamp(60px, 7vw, 116px);
+  }
+
+  .name-jp {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(1.7rem, 2.3vw, 2.45rem);
+    letter-spacing: 0.36em;
+  }
+
+  /* 左下：連絡先・ナビ */
+  .card-footer {
+    left: clamp(72px, 8vw, 140px);
+    bottom: clamp(60px, 7vw, 116px);
+  }
+
+  .contact {
+    font-size: clamp(0.95rem, 1.25vw, 1.25rem);
+    line-height: 1.9;
+    letter-spacing: 0.08em;
+    margin-bottom: 26px;
+  }
+
+  .card-nav {
+    font-size: clamp(0.92rem, 1.15vw, 1.2rem);
+    letter-spacing: 0.18em;
+    gap: 16px;
+  }
+
+  /* About：PC版 */
   .about-content {
     top: clamp(190px, 24vh, 270px);
     left: clamp(72px, 8vw, 140px);
-    right: clamp(180px, 20vw, 320px); /* 右下の縦書き名と干渉しない余白 */
+    right: clamp(180px, 20vw, 320px);
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: clamp(32px, 5vw, 80px);
