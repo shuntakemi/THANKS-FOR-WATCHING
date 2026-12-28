@@ -90,13 +90,13 @@ a {
 /* 右下：漢字名（縦書き・スマホ版） */
 .card-name-jp {
   position: absolute;
-  right: 200px; /* 28px → 48px にして少し左へ寄せる */
+  right: 100px; /* 28px → 48px にして少し左へ寄せる */
   bottom: 36px;
 }
 
 .name-jp {
   font-family: "Shippori Mincho", serif;
-  font-size: 5rem; /* 1.15rem → 1.35rem に少し拡大 */
+  font-size: 3.5rem; /* 1.15rem → 1.35rem に少し拡大 */
   letter-spacing: 0.35em;
   writing-mode: vertical-rl;
   text-orientation: upright;
