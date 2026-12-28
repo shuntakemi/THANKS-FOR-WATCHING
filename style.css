@@ -1,0 +1,279 @@
+@charset "UTF-8";
+
+/* リセットと基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  font-family: "EB Garamond", "Shippori Mincho", serif;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------
+   スマホ版（デフォルト）：縦型名刺レイアウト
+-------------------------------------------------- */
+.card-wrapper {
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.business-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 活版印刷風（強め）：凹み影＋ハイライト＋インクのにじみ・ムラ */
+/* 活版印刷風（太さそのまま・凹み深め） */
+.letterpress {
+  position: relative;
+  color: rgba(20, 20, 20, 0.88);
+  filter: url(#ink-bleed);
+  text-shadow:
+    /* 上側のフチ：鋭い影で「段差（深さ）」を作る */
+    0px -0.8px 0.2px rgba(0, 0, 0, 0.78),
+    0px -1.6px 0.8px rgba(0, 0, 0, 0.42),
+    -0.5px -1.2px 0.5px rgba(0, 0, 0, 0.28),
+    /* 下側のフチ：白い光の返りで凹みをさらに強調 */
+    0px 1.1px 0.3px rgba(255, 255, 255, 1),
+    0px 2px 1.2px rgba(255, 255, 255, 0.95);
+}
+
+/* 左上：肩書・英字名 */
+.card-header {
+  position: absolute;
+  top: 36px;
+  left: 28px;
+}
+
+.role {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  text-transform: lowercase;
+}
+
+.name-en {
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+}
+
+/* 右下：漢字名（縦書き） */
+.card-name-jp {
+  position: absolute;
+  right: 28px;
+  bottom: 36px;
+}
+
+.name-jp {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.35em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* 左下：連絡先・ナビ */
+.card-footer {
+  position: absolute;
+  left: 28px;
+  bottom: 36px;
+}
+
+.contact {
+  font-size: 0.75rem;
+  line-height: 1.75;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.card-nav {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-nav a {
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+.card-nav a:hover {
+  opacity: 0.45;
+}
+
+.card-nav .slash {
+  opacity: 0.4;
+}
+
+/* --------------------------------------------------
+   PC版（768px以上）：ほぼ画面いっぱいに近い大きめ横型名刺
+-------------------------------------------------- */
+@media (min-width: 768px) {
+  .card-wrapper {
+    /* 画面の上下左右に最低限の余白を確保 */
+    padding: clamp(24px, 3.5vh, 48px) clamp(24px, 3.5vw, 56px);
+  }
+
+  .business-card {
+    /* 最大幅を1440px、高さ上限を92svhまで拡大 */
+    width: min(93vw, 1440px);
+    max-width: none;
+    max-height: 92svh;
+    aspect-ratio: 91 / 55; /* 日本の標準的な名刺の横比率 */
+    padding: clamp(60px, 7vw, 116px) clamp(72px, 8vw, 140px);
+  }
+
+  .card-header {
+    top: clamp(60px, 7vw, 116px);
+    left: clamp(72px, 8vw, 140px);
+  }
+
+  .role {
+    font-size: clamp(1rem, 1.35vw, 1.35rem);
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+
+  .name-en {
+    font-size: clamp(2.1rem, 3.1vw, 3.2rem);
+    letter-spacing: 0.25em;
+  }
+
+  /* 右下：漢字名 */
+.card-name-jp {
+    right: clamp(72px, 8vw, 140px);
+    bottom: clamp(60px, 7vw, 116px);
+  }
+
+.name-jp {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(1.7rem, 2.3vw, 2.45rem);
+    letter-spacing: 0.36em;
+  }
+
+  /* 左下：連絡先・ナビ */
+  .card-footer {
+    left: clamp(72px, 8vw, 140px);
+    bottom: clamp(60px, 7vw, 116px);
+  }
+
+  .contact {
+    font-size: clamp(0.95rem, 1.25vw, 1.25rem);
+    line-height: 1.9;
+    letter-spacing: 0.08em;
+    margin-bottom: 26px;
+  }
+
+  .card-nav {
+    font-size: clamp(0.92rem, 1.15vw, 1.2rem);
+    letter-spacing: 0.18em;
+    gap: 16px;
+  }
+}
+
+/* 本文用の控えめな活版印刷加工（可読性を落とさず紙に馴染ませる） */
+.letterpress-soft {
+  color: rgba(25, 25, 25, 0.86);
+  text-shadow:
+    0px -0.5px 0.2px rgba(0, 0, 0, 0.45),
+    0px 0.9px 0.6px rgba(255, 255, 255, 0.95);
+}
+
+/* 現在地のナビゲーションをさりげなく示す */
+.card-nav a.is-current {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* スマホ版：縦型名刺の中に自然に収める */
+.about-content {
+  position: absolute;
+  top: 132px;
+  left: 28px;
+  right: 28px;
+}
+
+.about-bio {
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.78rem;
+  line-height: 2;
+  letter-spacing: 0.06em;
+  margin-bottom: 28px;
+}
+
+.about-meta {
+  display: grid;
+  gap: 14px;
+  font-size: 0.72rem;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+
+.about-meta dt {
+  font-family: "EB Garamond", serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  opacity: 0.55;
+  margin-bottom: 2px;
+}
+
+.about-meta dd {
+  font-family: "Shippori Mincho", serif;
+}
+
+/* PC版（768px以上）：余白を生かした横長レイアウト */
+@media (min-width: 768px) {
+  .about-content {
+    top: clamp(190px, 24vh, 270px);
+    left: clamp(72px, 8vw, 140px);
+    right: clamp(180px, 20vw, 320px); /* 右下の縦書き名と干渉しない余白 */
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  .about-bio {
+    font-size: clamp(0.85rem, 1.05vw, 1.02rem);
+    line-height: 2.2;
+    letter-spacing: 0.08em;
+    margin-bottom: 0;
+  }
+
+  .about-meta {
+    gap: 20px;
+    font-size: clamp(0.8rem, 0.95vw, 0.92rem);
+  }
+
+  .about-meta dt {
+    font-size: clamp(0.72rem, 0.85vw, 0.82rem);
+  }
+}

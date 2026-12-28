@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>武見 瞬 | Shun Takemi</title>
+  <!-- 活版印刷と相性の良い明朝体・セリフ体（Google Fonts） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="letterpress-filters" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="ink-bleed" x="-15%" y="-15%" width="130%" height="130%">
+        <!-- わずかな紙繊維ノイズで活字エッジを馴染ませる -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <main class="card-wrapper">
+    <div class="business-card">
+
+      <!-- 左上：肩書・英字名 -->
+      <header class="card-header">
+        <p class="role letterpress">photographer</p>
+        <h1 class="name-en letterpress">shun takemi</h1>
+      </header>
+
+      <!-- 右下：漢字名（スマホは縦書き / PCは横書き） -->
+      <div class="card-name-jp">
+        <p class="name-jp letterpress">武見 瞬</p>
+      </div>
+
+      <!-- 左下：連絡先・控えめなナビゲーション -->
+      <footer class="card-footer">
+        <nav class="card-nav letterpress" aria-label="メニュー">
+          <a href="photo.html">photo</a>
+            <span class="slash">/</span>
+          <a href="works.html">works</a>
+            <span class="slash">/</span>
+          <a href="web.html">web</a>
+            <span class="slash">/</span>
+          <a href="about.html">about</a>
+            <span class="slash">/</span>
+          <a href="contact.html">contact</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

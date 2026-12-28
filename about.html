@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | 武見 瞬 - Shun Takemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HOMEと同じ活版印刷フィルター -->
+  <svg class="letterpress-filters" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="ink-bleed" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="card-wrapper">
+    <div class="business-card about-card">
+
+      <!-- 左上：ページタイトル -->
+      <header class="card-header">
+        <p class="role letterpress">about</p>
+        <h1 class="name-en letterpress">shun takemi</h1>
+      </header>
+
+      <!-- 中央：プロフィール・略歴 -->
+      <section class="about-content">
+        <div class="about-bio letterpress-soft">
+          <p>
+            光と影、その土地や人の静かな佇まいを写真に収めています。<br>
+            ポートレート、建築、プロダクト撮影を中心に活動。<br>
+            写真の空気感をそのまま届けるための、ミニマルなWebサイト制作も行っています。
+          </p>
+        </div>
+
+        <dl class="about-meta letterpress-soft">
+          <div>
+            <dt>base</dt>
+            <dd>Kyoto / Osaka, Japan</dd>
+          </div>
+          <div>
+            <dt>services</dt>
+            <dd>Photography / Web Design &amp; Direction</dd>
+          </div>
+          <div>
+            <dt>history</dt>
+            <dd>
+              20xx 写真活動をスタート<br>
+              20xx フリーランスとして独立
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 右下：縦書きの名前（HOMEと統一） -->
+      <div class="card-name-jp">
+        <p class="name-jp letterpress">武見 瞬</p>
+      </div>
+
+      <!-- 左下：ナビゲーション（HOMEと統一） -->
+      <footer class="card-footer">
+        <nav class="card-nav letterpress" aria-label="メニュー">
+          <a href="HOME.html">home</a>
+          <span class="slash">/</span>
+          <a href="photo.html">photo</a>
+          <span class="slash">/</span>
+          <a href="works.html">works</a>
+          <span class="slash">/</span>
+          <a href="web.html">web</a>
+          <span class="slash">/</span>
+          <a href="about.html" class="is-current">about</a>
+          <span class="slash">/</span>
+          <a href="contact.html">contact</a>
+        </nav>
+      </footer>
+
+    </div>
+  </main>
+</body>
+</html>
