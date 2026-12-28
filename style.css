@@ -90,13 +90,13 @@ a {
 /* 右下：漢字名（縦書き・スマホ版） */
 .card-name-jp {
   position: absolute;
-  right: 48px; /* 28px → 48px にして少し左へ寄せる */
+  right: 55px; /* 28px → 48px にして少し左へ寄せる */
   bottom: 36px;
 }
 
 .name-jp {
   font-family: "Shippori Mincho", serif;
-  font-size: 1.35rem; /* 1.15rem → 1.35rem に少し拡大 */
+  font-size: 1.60rem; /* 1.15rem → 1.35rem に少し拡大 */
   letter-spacing: 0.35em;
   writing-mode: vertical-rl;
   text-orientation: upright;
@@ -286,20 +286,20 @@ a {
 
   /* 右下：漢字名（縦書き） */
   .card-name-jp {
-    right: clamp(72px, 8vw, 140px);
+    right: clamp(110px, 8vw, 140px);
     bottom: clamp(60px, 7vw, 116px);
   }
 
   .name-jp {
     writing-mode: vertical-rl;
     text-orientation: upright;
-    font-size: clamp(1.7rem, 2.3vw, 2.45rem);
+    font-size: clamp(2.5rem, 2.3vw, 2.45rem);
     letter-spacing: 0.36em;
   }
 
   /* 左下：連絡先・ナビ */
   .card-footer {
-    left: clamp(72px, 8vw, 140px);
+    left: clamp(100px, 8vw, 140px);
     right: auto;
     bottom: clamp(60px, 7vw, 116px);
   }
