@@ -8,13 +8,10 @@
 }
 
 body {
-  background-color: #e7e1e1;
+  background-color: #ffffff;
   color: #1f1f1f;
   font-family: "EB Garamond", "Shippori Mincho", serif;
   min-height: 100svh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,21 +21,16 @@ a {
 }
 
 /* --------------------------------------------------
-   スマホ版（デフォルト）：縦型名刺レイアウト
+   スマホ版（デフォルト）：画面いっぱいの縦型レイアウト
 -------------------------------------------------- */
 .card-wrapper {
   width: 100%;
-  padding: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .business-card {
   position: relative;
   width: 100%;
-  max-width: 360px;
-  aspect-ratio: 55 / 91;
+  min-height: 100svh;
   background-color: #ffffff;
   padding: 36px 28px;
 }
@@ -51,6 +43,11 @@ a {
   opacity: 0.045;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Aboutは本文が多いので、低い画面では重ならないようにスクロールさせる */
+.about-card {
+  min-height: max(100svh, 640px);
 }
 
 /* 活版印刷風（太さそのまま・凹み深め） */
@@ -109,6 +106,7 @@ a {
 .card-footer {
   position: absolute;
   left: 28px;
+  right: 88px; /* 縦書きの名前と重ならないように */
   bottom: 36px;
 }
 
@@ -263,18 +261,10 @@ a {
 }
 
 /* --------------------------------------------------
-   PC版（768px以上）：ほぼ画面いっぱいに近い大きめ横型名刺
+   PC版（768px以上）：画面いっぱいの横型レイアウト
 -------------------------------------------------- */
 @media (min-width: 768px) {
-  .card-wrapper {
-    padding: clamp(24px, 3.5vh, 48px) clamp(24px, 3.5vw, 56px);
-  }
-
   .business-card {
-    width: min(93vw, 1440px);
-    max-width: none;
-    max-height: 92svh;
-    aspect-ratio: 91 / 55;
     padding: clamp(60px, 7vw, 116px) clamp(72px, 8vw, 140px);
   }
 
@@ -310,6 +300,7 @@ a {
   /* 左下：連絡先・ナビ */
   .card-footer {
     left: clamp(72px, 8vw, 140px);
+    right: auto;
     bottom: clamp(60px, 7vw, 116px);
   }
 
@@ -328,7 +319,7 @@ a {
 
   /* About：PC版 */
   .about-content {
-    top: clamp(190px, 24vh, 270px);
+    top: max(clamp(190px, 24vh, 270px), calc(clamp(60px, 7vw, 116px) + 130px));
     left: clamp(72px, 8vw, 140px);
     right: clamp(180px, 20vw, 320px);
     display: grid;
