@@ -50,19 +50,20 @@ a {
   min-height: max(100svh, 640px);
 }
 
-/* 活版印刷風（太さそのまま・凹み深め） */
+/* 活版印刷風（太さそのまま・凹み深め＋じんわり滲み） */
 .letterpress {
   position: relative;
-  color: rgba(20, 20, 20, 0.88);
+  color: rgba(20, 20, 20, 0.84);
   filter: url(#ink-bleed);
   text-shadow:
-    /* 上側のフチ：鋭い影で「段差（深さ）」を作る */
-    0px -0.8px 0.2px rgba(0, 0, 0, 0.78),
-    0px -1.6px 0.8px rgba(0, 0, 0, 0.42),
-    -0.5px -1.2px 0.5px rgba(0, 0, 0, 0.28),
-    /* 下側のフチ：白い光の返りで凹みをさらに強調 */
-    0px 1.1px 0.3px rgba(255, 255, 255, 1),
-    0px 2px 1.2px rgba(255, 255, 255, 0.95);
+    /* じんわり広がるにじみ層 */
+    0px 0px 2.2px rgba(20, 20, 20, 0.35),
+    /* 既存の凹み・段差 */
+    0px -0.8px 0.2px rgba(0, 0, 0, 0.72),
+    0px -1.6px 1.2px rgba(0, 0, 0, 0.38),
+    -0.5px -1.2px 0.8px rgba(0, 0, 0, 0.25),
+    0px 1.1px 0.4px rgba(255, 255, 255, 0.95),
+    0px 2px 1.4px rgba(255, 255, 255, 0.85);
 }
 
 /* 左上：肩書・英字名 */
@@ -86,18 +87,17 @@ a {
   text-transform: lowercase;
 }
 
-/* 右下：漢字名（縦書き） */
 /* 右下：漢字名（縦書き・スマホ版） */
 .card-name-jp {
   position: absolute;
-  right: 100px; /* 28px → 48px にして少し左へ寄せる */
+  right: 100px;
   bottom: 36px;
 }
 
 .name-jp {
   font-family: "Shippori Mincho", serif;
-  font-size: 3.5rem; /* 1.15rem → 1.35rem に少し拡大 */
-  letter-spacing: 0.02em;
+  font-size: 3.5rem;
+  letter-spacing: 0.002em;
   writing-mode: vertical-rl;
   text-orientation: upright;
 }
@@ -106,7 +106,7 @@ a {
 .card-footer {
   position: absolute;
   left: 28px;
-  right: 88px; /* 縦書きの名前と重ならないように */
+  right: 88px;
   bottom: 36px;
 }
 
@@ -134,23 +134,24 @@ a {
   transition: opacity 0.25s ease;
 }
 
+/* ペンで線を引くように、一度描かれた左側は残したまま右へ伸びる */
 @keyframes ink-stroke-draw {
   0% {
-    transform: scaleX(0);
+    clip-path: inset(0 100% 0 0);
     opacity: 0;
   }
   20% {
-    transform: scaleX(0.06);
+    clip-path: inset(0 94% 0 0);
     opacity: 1;
   }
   55% {
-    /* ここでしっかり溜める（ペン先を置いて少し粘る） */
-    transform: scaleX(0.18);
+    /* ペン先を置いて少し溜める */
+    clip-path: inset(0 82% 0 0);
     opacity: 1;
   }
   100% {
-    /* 残りの約8割を一気にスッと引く */
-    transform: scaleX(1);
+    /* 残りを一気に引く */
+    clip-path: inset(0 0 0 0);
     opacity: 1;
   }
 }
@@ -158,22 +159,26 @@ a {
 .card-nav a::after {
   content: "";
   position: absolute;
-  left: -1px;
-  right: -1px;
-  bottom: 0;
-  height: 2.2px;
-  border-radius: 999px;
-  background-color: rgba(20, 20, 20, 0.86);
-  box-shadow:
-    0px -0.6px 0.2px rgba(0, 0, 0, 0.55),
-    0px 0.9px 0.6px rgba(255, 255, 255, 0.92);
-  transform: scaleX(0);
-  transform-origin: left center;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: 6px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  /* 黒一色の手書き線（中央寄りに配置して影とのズレを防ぐ） */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 Q 24 5.2, 48 6.8 T 98 6.2 Q 132 7.6, 162 5.8 T 199 6.4' fill='none' stroke='%23141414' stroke-width='2.1' stroke-linecap='round' stroke-dasharray='38 4 14 3 62 5 26'/%3E%3Cpath d='M8 7.2 Q 64 6.0, 124 7.0 T 192 6.7' fill='none' stroke='%23141414' stroke-width='0.85' stroke-opacity='0.55' stroke-linecap='round' stroke-dasharray='18 9 34 12 22'/%3E%3C/svg%3E");
+  /* 文字と同じ位置関係（上側の浅い段差＋下側の白返り＋ごく浅いにじみ） */
+  filter:
+    drop-shadow(0px 0px 1.2px rgba(20, 20, 20, 0.25))
+    drop-shadow(0px -0.5px 0.2px rgba(0, 0, 0, 0.65))
+    drop-shadow(0px 0.9px 0.35px rgba(255, 255, 255, 0.95))
+    drop-shadow(0px 1.6px 1px rgba(255, 255, 255, 0.75));
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
-  will-change: transform, opacity;
-  /* カーソルが離れたときはサッと抜く */
+  will-change: clip-path, opacity;
   transition:
-    transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+    clip-path 0.2s cubic-bezier(0.4, 0, 1, 1),
     opacity 0.18s ease-out;
 }
 
@@ -187,30 +192,20 @@ a {
   opacity: 0.4;
 }
 
-/* 現在地：常に同じ太さ・丸みを維持 */
+/* 現在地：常に同じ手書き線・凹みを維持 */
 .card-nav a.is-current {
   opacity: 0.45;
   pointer-events: none;
 }
 
 .card-nav a.is-current::after {
-  height: 2px;
-  border-radius: 999px;
-  transform: scaleX(1);
+  clip-path: inset(0 0 0 0);
   opacity: 0.45;
 }
 
 @media (min-width: 768px) {
   .card-nav a {
     padding-bottom: 5px;
-  }
-
-  .card-nav a::after {
-    height: 2.6px;
-  }
-
-  .card-nav a.is-current::after {
-    height: 2.4px;
   }
 }
 
@@ -220,6 +215,8 @@ a {
 .letterpress-soft {
   color: rgba(25, 25, 25, 0.86);
   text-shadow:
+    /* じんわり広がるにじみ層 */
+    0px 0px 2.2px rgba(20, 20, 20, 0.35),
     0px -0.5px 0.2px rgba(0, 0, 0, 0.45),
     0px 0.9px 0.6px rgba(255, 255, 255, 0.95);
 }
@@ -294,7 +291,7 @@ a {
     writing-mode: vertical-rl;
     text-orientation: upright;
     font-size: clamp(2.5rem, 2.3vw, 2.45rem);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.002em;
   }
 
   /* 左下：連絡先・ナビ */
