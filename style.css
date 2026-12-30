@@ -498,3 +498,49 @@ a {
     padding-bottom: 0;
   }
 }
+
+/* スマホ版：名前は左上、連絡先とメニューは右下（文字の組み方はPC版と同じ） */
+@media (max-width: 767px) {
+  .home-card .name-jp {
+    top: 8%;
+    right: auto;
+    left: calc(18% - 0.5em);
+  }
+
+  .home-card .role {
+    top: 9.5%;
+    right: auto;
+    left: calc(7.7% - 0.5em);
+  }
+
+  .home-card .card-footer {
+    left: auto;
+    right: 6%;
+    bottom: 10%;
+  }
+
+  .home-card .contact,
+  .home-card .card-nav {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-align: right;
+  }
+
+  .home-card .contact {
+    line-height: 2.2;
+    margin-bottom: 1.85em;
+  }
+
+  .home-card .card-nav {
+    top: auto;
+    left: auto;
+    right: 6%;
+    bottom: 10%;
+    justify-content: flex-end;
+    line-height: 1.5;
+  }
+
+  .home-card .card-nav a {
+    padding-bottom: 0;
+  }
+}
