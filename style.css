@@ -347,3 +347,154 @@ a {
     font-size: clamp(0.72rem, 0.85vw, 0.82rem);
   }
 }
+
+/* --------------------------------------------------
+   HOME：名刺と同じ配置（％は名刺写真の実測比）
+-------------------------------------------------- */
+/* スマホ版：縦型名刺 */
+.home-card .name-jp,
+.home-card .role {
+  position: absolute;
+  writing-mode: vertical-rl;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.home-card .name-jp {
+  top: 12%;
+  right: calc(31% - 0.5em);
+  font-size: min(3.5rem, 6.6svh);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+/* 姓と名の間の空き */
+.home-card .given {
+  display: inline;
+  margin-top: 1.5em;
+}
+
+.home-card .role {
+  top: 13.5%;
+  right: calc(19% - 0.5em);
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+}
+
+.home-card .card-footer {
+  left: 11.5%;
+  right: auto;
+  bottom: 13%;
+}
+
+.home-card .contact {
+  font-style: normal;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.home-card .card-nav {
+  position: absolute;
+  top: 36px;
+  left: 11.5%;
+}
+
+/* PC版：横型名刺 */
+@media (min-width: 768px) {
+  .home-card .name-jp {
+    top: 25%;
+    right: calc(27.8% - 0.5em);
+    font-size: min(4.8vw, 7.6svh);
+    letter-spacing: 0.6em;
+  }
+
+  .home-card .given {
+    margin-top: 0.5em;
+  }
+
+  .home-card .role {
+    top: 25%;
+    right: calc(21% - 0.5em);
+    font-size: min(2.4vw, 3.8svh);
+  }
+
+  .home-card .card-footer {
+    left: 6.5%;
+    bottom: 7.6%;
+  }
+
+  .home-card .contact {
+    font-size: clamp(0.9rem, 1.15vw, 1.2rem);
+  }
+
+  .home-card .card-nav {
+    top: 7.6%;
+    left: 6.5%;
+  }
+}
+
+/* PC版：名前は左、連絡先とメニューは右下 */
+@media (min-width: 768px) {
+  .home-card .name-jp {
+    top: 25%;
+    right: auto;
+    left: calc(13.8% - 0.5em);
+  }
+
+  .home-card .role {
+    top: 27%;
+    right: auto;
+    left: calc(6.9% - 0.5em);
+  }
+
+  .home-card .card-footer {
+    left: auto;
+    right: 4.6%;
+    bottom: 15.5%;
+  }
+
+  .home-card .card-nav {
+    top: auto;
+    left: auto;
+    right: 4.5%;
+    bottom: 7%;
+  }
+}
+
+/* PC版：連絡先をメニューと同じ文字・行送りにして右揃え、名前は上へ */
+@media (min-width: 768px) {
+  .home-card .name-jp {
+    top: 18%;
+  }
+
+  .home-card .role {
+    top: 20%;
+  }
+
+  .home-card .card-footer {
+    right: 4.5%;
+    bottom: 7%;
+  }
+
+  .home-card .contact,
+  .home-card .card-nav {
+    font-size: clamp(0.92rem, 1.15vw, 1.2rem);
+    letter-spacing: 0.18em;
+    text-align: right;
+  }
+
+  /* 行送り 2.2em。最終行とメニューの間も同じ間隔 */
+  .home-card .contact {
+    line-height: 2.2;
+    margin-bottom: 1.85em;
+  }
+
+  .home-card .card-nav {
+    line-height: 1.5;
+  }
+
+  .home-card .card-nav a {
+    padding-bottom: 0;
+  }
+}
