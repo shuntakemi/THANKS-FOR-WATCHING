@@ -31,7 +31,7 @@ a {
   position: relative;
   width: 100%;
   min-height: 100svh;
-  background-color: #ffffff;
+  background-color: #f7f5f0;
   padding: 36px 28px;
 }
 
@@ -40,9 +40,11 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.28; /* ぐっと控えめに */
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cotton'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.48' numOctaves='4' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f7f4ee' surfaceScale='0.75'%3E%3CfeDistantLight azimuth='225' elevation='68'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cotton)'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
 }
 
 /* Aboutは本文が多いので、低い画面では重ならないようにスクロールさせる */
@@ -371,7 +373,7 @@ a {
 /* 姓と名の間の空き */
 .home-card .given {
   display: inline;
-  margin-top: 1.5em;
+  margin-top: 0em;
 }
 
 .home-card .role {
@@ -543,4 +545,184 @@ a {
   .home-card .card-nav a {
     padding-bottom: 0;
   }
+}
+
+/* About：スマホで本文とメニューが重ならない高さを確保 */
+@media (max-width: 767px) {
+  .about-card {
+    min-height: max(100svh, 700px);
+  }
+}
+
+/* About：項目が6つでも1行に収める */
+@media (max-width: 767px) {
+  .about-card.home-card .card-nav { gap: 6px; letter-spacing: 0.08em; }
+}
+
+/* index：文字を大きく、名前と肩書は縦中央（肩書は名前と上揃え） */
+.home-card:not(.about-card) header {
+  --name: min(4rem, 7.6svh);
+  --title: 1rem;
+  position: absolute;
+  top: 50%;
+  left: calc(7.7% - var(--title) / 2);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: flex-start;
+  gap: calc(10.3vw - (var(--name) + var(--title)) / 2);
+}
+
+.home-card:not(.about-card) header .name-jp,
+.home-card:not(.about-card) header .role {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+.home-card:not(.about-card) header .role {
+  order: -1; /* 肩書を名前の左に */
+  font-size: var(--title);
+}
+
+.home-card:not(.about-card) header .name-jp {
+  font-size: var(--name);
+  margin-bottom: -0.2em; /* 末尾の字間を除いて中央を合わせる */
+}
+
+.home-card:not(.about-card) .contact,
+.home-card:not(.about-card) .card-nav {
+  font-size: 0.82rem;
+}
+
+@media (min-width: 768px) {
+  .home-card:not(.about-card) header {
+    --name: min(5.6vw, 9svh);
+    --title: min(2.9vw, 4.6svh);
+    left: calc(6.9% - var(--title) / 2);
+    gap: calc(6.9vw - (var(--name) + var(--title)) / 2);
+  }
+
+  .home-card:not(.about-card) header .name-jp {
+    margin-bottom: -0.6em;
+  }
+
+  .home-card:not(.about-card) .contact,
+  .home-card:not(.about-card) .card-nav {
+    font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+  }
+}
+
+/* フィルター用SVGが上に作る余白をなくす（中央がずれるため） */
+.letterpress-filters {
+  position: absolute;
+}
+
+/* index：名前と肩書を少し右へ */
+.home-card:not(.about-card) header {
+  left: calc(14% - var(--title) / 2);
+}
+
+@media (min-width: 768px) {
+  .home-card:not(.about-card) header {
+    left: calc(16% - var(--title) / 2);
+  }
+}
+
+/* 文字を少し縦長に（1.12 を大きくすると、より縦長） */
+.home-card:not(.about-card) header {
+  transform: translateY(-50%) scaleY(1.21); /* 名前と肩書：中央と上揃えを保つ */
+}
+
+.home-card .contact,
+.home-card .card-nav {
+  scale: 1 1.21;
+  transform-origin: bottom;
+}
+
+.about-content {
+  scale: 1 1.21;
+  transform-origin: top;
+}
+
+/* 文字の色 */
+.letterpress,
+.card-nav a {
+  color: #3b2f2a;          /* ← indexの文字とメニュー */
+}
+
+.letterpress-soft {
+  -webkit-text-fill-color: #3b2f2a;  /* ← Aboutの本文 */
+}
+
+/* indexとAboutのメニューを同じ見た目に */
+.business-card.home-card .card-nav {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  gap: 6px;
+}
+
+@media (min-width: 768px) {
+  .business-card.home-card .card-nav {
+    font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+    letter-spacing: 0.18em;
+    gap: 16px;
+  }
+}
+
+/* 下線を文字と同じ色に */
+.card-nav a::after {
+  background-image: none;
+  background-color: currentColor;   /* 文字の色を引き継ぐ */
+  filter: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 Q 24 5.2, 48 6.8 T 98 6.2 Q 132 7.6, 162 5.8 T 199 6.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-dasharray='38 4 14 3 62 5 26'/%3E%3Cpath d='M8 7.2 Q 64 6.0, 124 7.0 T 192 6.7' fill='none' stroke='black' stroke-width='0.85' stroke-opacity='0.55' stroke-linecap='round' stroke-dasharray='18 9 34 12 22'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 Q 24 5.2, 48 6.8 T 98 6.2 Q 132 7.6, 162 5.8 T 199 6.4' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-dasharray='38 4 14 3 62 5 26'/%3E%3Cpath d='M8 7.2 Q 64 6.0, 124 7.0 T 192 6.7' fill='none' stroke='black' stroke-width='0.85' stroke-opacity='0.55' stroke-linecap='round' stroke-dasharray='18 9 34 12 22'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* 現在地の下線も、文字と同じ濃さに */
+.card-nav a.is-current::after {
+  opacity: 1;
+}
+
+/* About：中央に縦線（PC版） */
+@media (min-width: 768px) {
+  .about-card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 15%;       /* 線の始まり */
+    bottom: 18%;    /* 線の終わり（下からの距離） */
+    width: 1px;     /* 太さ */
+    background-color: rgba(20, 20, 20, 0.6);
+  }
+
+  /* 紹介文を線の左、base などを右に */
+  .about-content {
+    left: 8%;
+    right: 8%;
+    grid-template-columns: 1fr 1fr;
+    gap: 16%;
+  }
+}
+
+/* 活版のハイライト：凹みの下側のふちに光を当てる */
+.letterpress {
+  text-shadow:
+    0 0 2.2px rgba(20, 20, 20, 0.3),
+    0 -0.8px 0.2px rgba(0, 0, 0, 0.72),
+    0 -1.6px 1.2px rgba(0, 0, 0, 0.32),
+    0 0.5px 0 #fff,                      /* くっきりした光の線 */
+    0.5px 1.1px 0.5px #fff,
+    0 1.9px 2px #fff,
+    0 1.6px 4px #fff;                      /* ふんわりした照り返し */
+}
+
+/* About本文は控えめに（text-shadowは使えないのでdrop-shadow） */
+.letterpress-soft {
+  filter: url(#ink-bleed) drop-shadow(0 0.5px 0 #fff);
+}
+
+/* 紙の色を少しだけ濃くして、白いハイライトを目立たせる */
+.business-card {
+  background-color: #e3e2e1;
 }
